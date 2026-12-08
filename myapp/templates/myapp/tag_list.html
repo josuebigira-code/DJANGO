@@ -1,34 +1,60 @@
-
 {% extends "myapp/base.html" %}
-
 {% block title %}Tags{% endblock %}
 
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Tags</li>
+    </ol>
+</nav>
+{% endblock %}
+
 {% block content %}
-
-<div class="d-flex justify-content-between mb-3">
-    <h2>Tags</h2>
-
-    <a href="{% url 'tag_create' %}" class="btn btn-success">
-        + Add a tag
-    </a>
-</div>
-
-<div class="list-group">
-
-    {% for tag in tags %}
-        <a href="{% url 'tag_detail' tag.pk %}"
-           class="list-group-item list-group-item-action d-flex justify-content-between">
-
-            {{ tag.name }}
-
-            <span class="badge bg-primary rounded-pill">
-                {{ tag.posts.count }} posts
-            </span>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h2 class="mb-0"><i class="bi bi-tags-fill text-primary me-2"></i>Tags</h2>
+    <div class="d-flex gap-2">
+        <div class="input-group" style="max-width: 260px;">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" id="tagSearch" class="form-control" placeholder="Search tags...">
+        </div>
+        <a href="{% url 'tag_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Add a tag
         </a>
-    {% empty %}
-        <div class="list-group-item">No tags yet.</div>
-    {% endfor %}
-
+    </div>
 </div>
 
+<div class="row g-3">
+    {% for tag in tags %}
+    <div class="col-6 col-md-4 col-lg-3 tag-item">
+        <a href="{% url 'tag_detail' tag.pk %}" class="text-decoration-none">
+            <div class="card border-0 shadow-sm card-hover h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold text-body">
+                        <i class="bi bi-tag text-primary me-2"></i>{{ tag.name }}
+                    </span>
+                    <span class="badge rounded-pill text-bg-primary">{{ tag.posts.count }}</span>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5 text-body-secondary">
+        <i class="bi bi-tags display-1"></i>
+        <p class="mt-3 fs-5">No tags yet.</p>
+        <a href="{% url 'tag_create' %}" class="btn btn-primary">Create the first tag</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('tagSearch').addEventListener('input', function () {
+        var q = this.value.toLowerCase().trim();
+        document.querySelectorAll('.tag-item').forEach(function (item) {
+            item.classList.toggle('d-none', item.textContent.toLowerCase().indexOf(q) === -1);
+        });
+    });
+</script>
 {% endblock %}

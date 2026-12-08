@@ -1,37 +1,40 @@
-
 {% extends "myapp/base.html" %}
-
 {% block title %}Delete profile{% endblock %}
 
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'user_list' %}">Users</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'profile_detail' profile.pk %}">Profile</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Delete</li>
+    </ol>
+</nav>
+{% endblock %}
+
 {% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white py-3">
+                <h2 class="h5 mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Delete profile</h2>
+            </div>
+            <div class="card-body p-4">
+                <p class="fs-5 mb-1">
+                    Are you sure you want to delete
+                    <strong>{{ profile.user.username }}</strong>'s profile?
+                </p>
+                <p class="text-body-secondary">This action cannot be undone.</p>
 
-<div class="card border-danger shadow-sm">
-
-    <div class="card-header bg-danger text-white">
-        <h4>Delete Profile</h4>
-    </div>
-
-    <div class="card-body">
-
-        <p>
-            Are you sure you want to delete
-            {{ profile.user.username }}'s profile?
-        </p>
-
-        <form method="post">
-            {% csrf_token %}
-
-            <button type="submit" class="btn btn-danger">
-                Confirm Delete
-            </button>
-
-            <a href="{% url 'profile_detail' profile.pk %}"
-               class="btn btn-secondary">
-                Cancel
-            </a>
-        </form>
-
+                <form method="post" class="d-flex gap-2 mt-4">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-trash me-1"></i>Confirm delete
+                    </button>
+                    <a href="{% url 'profile_detail' profile.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
-
 {% endblock %}

@@ -1,17 +1,67 @@
-
 {% extends "myapp/base.html" %}
-
 {% block title %}Home{% endblock %}
-
 {% block content %}
 
-<div class="card p-5 text-center shadow-sm">
-    <h1 class="text-primary">WELCOME TO MY DJANGO PROJECT</h1>
-    <p class="lead">Manage users, posts and tags easily.</p>
-
-    <a href="{% url 'post_list' %}" class="btn btn-primary">
-        View Posts
+<!-- Hero -->
+<div class="p-5 mb-4 rounded-4 text-white shadow"
+     style="background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);">
+    <h1 class="display-5 fw-bold">WELCOME TO MY DJANGO PROJECT</h1>
+    <p class="fs-5 col-md-8 mb-4">
+        Manage users, profiles, posts and tags from one clean, responsive dashboard.
+    </p>
+    <a href="{% url 'post_list' %}" class="btn btn-light btn-lg me-2">
+        <i class="bi bi-journal-text me-1"></i>Browse posts
+    </a>
+    <a href="{% url 'user_list' %}" class="btn btn-outline-light btn-lg">
+        <i class="bi bi-people me-1"></i>View users
     </a>
 </div>
 
+<!-- Quick links -->
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <a href="{% url 'user_list' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm card-hover text-center">
+                <div class="card-body py-4">
+                    <i class="bi bi-people-fill display-5 text-primary"></i>
+                    <h5 class="card-title mt-3 text-body">Users</h5>
+                    <p class="card-text text-body-secondary small">See all users and their profiles.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{% url 'post_list' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm card-hover text-center">
+                <div class="card-body py-4">
+                    <i class="bi bi-journal-richtext display-5 text-success"></i>
+                    <h5 class="card-title mt-3 text-body">Posts</h5>
+                    <p class="card-text text-body-secondary small">Read and manage all posts.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{% url 'tag_list' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm card-hover text-center">
+                <div class="card-body py-4">
+                    <i class="bi bi-tags-fill display-5 text-warning"></i>
+                    <h5 class="card-title mt-3 text-body">Tags</h5>
+                    <p class="card-text text-body-secondary small">Organise posts by topic.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{% url 'admin:index' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm card-hover text-center">
+                <div class="card-body py-4">
+                    <i class="bi bi-shield-lock-fill display-5 text-danger"></i>
+                    <h5 class="card-title mt-3 text-body">Admin</h5>
+                    <p class="card-text text-body-secondary small">Open the Django admin site.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
 {% endblock %}
