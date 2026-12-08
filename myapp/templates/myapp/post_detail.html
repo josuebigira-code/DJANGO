@@ -2,12 +2,24 @@
 {% block title %}{{ post.title }}{% endblock %}
 {% block content %}
 <h2>{{ post.title }}</h2>
+
 <p>
     by <a href="{% url 'user_posts' post.author.id %}">
         {{ post.author.username }}</a>,
     {{ post.created_at|date:"d M Y, H:i" }}
 </p>
 {{ post.content|linebreaks }}
+<p>
+    <strong>Tags:</strong>
+    {% for tag in post.tags.all %}
+        <a href="{% url 'tag_detail' tag.pk %}"
+           class="badge bg-primary text-decoration-none">
+            {{ tag.name }}
+        </a>
+    {% empty %}
+        <span>No tags added.</span>
+    {% endfor %}
+</p>
 <a href="{% url 'post_update' post.pk %}">Edit</a> |
 <a href="{% url 'post_delete' post.pk %}">Delete</a> |
 <a href="{% url 'post_list' %}">All posts</a>

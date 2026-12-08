@@ -1,5 +1,4 @@
-# Create your views here.
-import profile
+# Create your views he
 
 from django.http import HttpResponse, request
 from django.shortcuts import render
@@ -12,9 +11,8 @@ def hello(request):
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import PostForm, ProfileForm
-from .models import Post, Profile
-
+from .forms import PostForm, ProfileForm, TagForm
+from .models import Post, Profile, Tag
 def home (request):
     return render(request, "myapp/home.html")
 
@@ -91,6 +89,7 @@ def post_create(request, user_id):
             post = form.save(commit=False) # not saved yet
             post.author = author # set the foreign key
             post.save()
+            form.save_m2m() # save the many-to-many relationships
             return redirect("post_detail", pk=post.pk)
     else:
         form = PostForm()

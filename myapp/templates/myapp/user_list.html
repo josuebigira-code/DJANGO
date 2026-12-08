@@ -2,9 +2,17 @@
 {% block title %}Users{% endblock %}
 {% block content %}
 <h2>All users</h2>
-<table>
+<div class="table-responsive">
+<table class="table table-striped table-hover table-bordered align-middle">
     <tr>
-        <th>Username</th><th>Email</th><th>Profile</th><th>Posts</th>
+        <thead class="table-dark">
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Profile</th>
+        <th>Posts</th>
+    </tr>
+</thead>
     </tr>
     {% for u in users %}
     <tr>
@@ -24,5 +32,6 @@
     <tr><td>No users yet. Add some in the admin.</td></tr>
     {% endfor %}
 </table>
+</div>
 {% endblock %}
 

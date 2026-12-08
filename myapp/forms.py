@@ -1,4 +1,5 @@
 from django import forms
+from .models import Tag
 from .models import Profile, Post
 class ProfileForm(forms.ModelForm):
     class Meta:
@@ -11,11 +12,10 @@ class ProfileForm(forms.ModelForm):
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
-        # "author" is left out: the view sets it from the URL
-        fields = ["title", "content"]
+        fields = ["title", "content", "tags"]
+
         widgets = {
-            # one tick box per tag (instead of a list)
-            "tags": forms.CheckboxSelectMultiple,
+            "tags": forms.CheckboxSelectMultiple(),
         }
 class TagForm(forms.ModelForm):
     class Meta:
