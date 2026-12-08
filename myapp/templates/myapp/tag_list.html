@@ -1,16 +1,34 @@
+
 {% extends "myapp/base.html" %}
+
 {% block title %}Tags{% endblock %}
+
 {% block content %}
-<h2>Tags</h2>
-<p><a href="{% url 'tag_create' %}">+ Add a tag</a></p>
-<ul>
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Tags</h2>
+
+    <a href="{% url 'tag_create' %}" class="btn btn-success">
+        + Add a tag
+    </a>
+</div>
+
+<div class="list-group">
+
     {% for tag in tags %}
-        <li>
-            <a href="{% url 'tag_detail' tag.pk %}">{{ tag.name }}</a>
-            ({{ tag.posts.count }} posts)
-        </li>
+        <a href="{% url 'tag_detail' tag.pk %}"
+           class="list-group-item list-group-item-action d-flex justify-content-between">
+
+            {{ tag.name }}
+
+            <span class="badge bg-primary rounded-pill">
+                {{ tag.posts.count }} posts
+            </span>
+        </a>
     {% empty %}
-        <li>No tags yet.</li>
+        <div class="list-group-item">No tags yet.</div>
     {% endfor %}
-</ul>
+
+</div>
+
 {% endblock %}

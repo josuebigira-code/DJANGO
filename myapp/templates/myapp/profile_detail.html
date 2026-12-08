@@ -1,12 +1,37 @@
+
 {% extends "myapp/base.html" %}
+
 {% block title %}Profile{% endblock %}
+
 {% block content %}
-<h2>Profile details</h2>
-<p><strong>User:</strong> {{ profile.user.username }}</p>
-<p><strong>Bio:</strong> {{ profile.bio }}</p>
-<p><strong>Location:</strong> {{ profile.location }}</p>
-<p><strong>Birth date:</strong> {{ profile.birth_date }}</p>
-<a href="{% url 'profile_update' profile.pk %}">Edit</a> |
-<a href="{% url 'profile_delete' profile.pk %}">Delete</a> |
-<a href="{% url 'user_list' %}">Back to users</a>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4>Profile Details</h4>
+    </div>
+
+    <div class="card-body">
+
+        <p><strong>User:</strong> {{ profile.user.username }}</p>
+
+        <p><strong>Bio:</strong> {{ profile.bio }}</p>
+
+        <p><strong>Location:</strong> {{ profile.location }}</p>
+
+        <p><strong>Birth date:</strong> {{ profile.birth_date }}</p>
+
+        <hr>
+
+        <a href="{% url 'profile_update' profile.pk %}"
+           class="btn btn-warning">Edit</a>
+
+        <a href="{% url 'profile_delete' profile.pk %}"
+           class="btn btn-danger">Delete</a>
+
+        <a href="{% url 'user_list' %}"
+           class="btn btn-secondary">Back to users</a>
+
+    </div>
+</div>
+
 {% endblock %}

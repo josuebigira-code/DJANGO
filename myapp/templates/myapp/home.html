@@ -1,11 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DJANGO</title>
-</head>
-<body>
-    WELCOME TO MY DJANGO PROJECT
-</body>
-</html>
+
+{% extends "myapp/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="card p-5 text-center shadow-sm">
+    <h1 class="text-primary">WELCOME TO MY DJANGO PROJECT</h1>
+    <p class="lead">Manage users, posts and tags easily.</p>
+
+    <a href="{% url 'post_list' %}" class="btn btn-primary">
+        View Posts
+    </a>
+</div>
+
+{% endblock %}

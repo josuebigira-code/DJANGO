@@ -1,34 +1,49 @@
+
 {% extends "myapp/base.html" %}
+
 {% block title %}{{ post.title }}{% endblock %}
+
 {% block content %}
-<h2>{{ post.title }}</h2>
 
-<p>
-    by <a href="{% url 'user_posts' post.author.id %}">
-        {{ post.author.username }}</a>,
-    {{ post.created_at|date:"d M Y, H:i" }}
-</p>
-{{ post.content|linebreaks }}
-<p>
-    <strong>Tags:</strong>
-    {% for tag in post.tags.all %}
-        <a href="{% url 'tag_detail' tag.pk %}"
-           class="badge bg-primary text-decoration-none">
-            {{ tag.name }}
-        </a>
-    {% empty %}
-        <span>No tags added.</span>
-    {% endfor %}
-</p>
-<a href="{% url 'post_update' post.pk %}">Edit</a> |
-<a href="{% url 'post_delete' post.pk %}">Delete</a> |
-<a href="{% url 'post_list' %}">All posts</a>
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h2>{{ post.title }}</h2>
+
+        <p class="text-muted">
+            By
+            <a href="{% url 'user_posts' post.author.id %}">
+                {{ post.author.username }}
+            </a>,
+            {{ post.created_at|date:"d M Y, H:i" }}
+        </p>
+
+        <hr>
+
+        {{ post.content|linebreaks }}
+
+        <hr>
+
+        <strong>Tags:</strong>
+
+        {% for tag in post.tags.all %}
+            <a href="{% url 'tag_detail' tag.pk %}"
+               class="badge bg-primary text-decoration-none">
+                {{ tag.name }}
+            </a>
+        {% empty %}
+            <span>No tags added.</span>
+        {% endfor %}
+
+        <hr>
+
+        <a href="{% url 'post_update' post.pk %}" class="btn btn-warning">Edit</a>
+
+        <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger">Delete</a>
+
+        <a href="{% url 'post_list' %}" class="btn btn-secondary">All Posts</a>
+
+    </div>
+</div>
+
 {% endblock %}
-
-<p><strong>Tags:</strong>
-    {% for tag in post.tags.all %}
-        <a href="{% url 'tag_detail' tag.pk %}">{{ tag.name }}</a>
-    {% empty %}
-        none
-    {% endfor %}
-</p>

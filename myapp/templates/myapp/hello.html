@@ -1,11 +1,13 @@
- 
- <!DOCTYPE html> 
- <html> 
-    <head> 
-        <title>Hello World</title> 
-    </head> 
-    <body> 
-        <h1>Hello, World!</h1> 
-        <P>IKUZO Benoit Arnaud</P>
-    </body> 
-</html>
+
+{% extends "myapp/base.html" %}
+
+{% block title %}Hello World{% endblock %}
+
+{% block content %}
+
+<div class="card text-center p-5 shadow-sm">
+    <h1 class="text-success">Hello, World!</h1>
+    <p class="lead">IKUZO Benoit Arnaud</p>
+</div>
+
+{% endblock %}

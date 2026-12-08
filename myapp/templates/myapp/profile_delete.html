@@ -1,11 +1,37 @@
+
 {% extends "myapp/base.html" %}
+
 {% block title %}Delete profile{% endblock %}
+
 {% block content %}
-<h2>Delete profile</h2>
-<p>Are you sure you want to delete{{ profile.user.username }}'s profile?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Confirm delete</button>
-</form>
-<a href="{% url 'profile_detail' profile.pk %}">Cancel</a>
+
+<div class="card border-danger shadow-sm">
+
+    <div class="card-header bg-danger text-white">
+        <h4>Delete Profile</h4>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            Are you sure you want to delete
+            {{ profile.user.username }}'s profile?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                Confirm Delete
+            </button>
+
+            <a href="{% url 'profile_detail' profile.pk %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>
+
 {% endblock %}

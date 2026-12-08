@@ -1,37 +1,55 @@
+
 {% extends "myapp/base.html" %}
+
 {% block title %}Users{% endblock %}
+
 {% block content %}
-<h2>All users</h2>
+
+<h2 class="mb-3">All Users</h2>
+
 <div class="table-responsive">
-<table class="table table-striped table-hover table-bordered align-middle">
-    <tr>
+    <table class="table table-bordered table-striped table-hover">
+
         <thead class="table-dark">
-    <tr>
-        <th>Username</th>
-        <th>Email</th>
-        <th>Profile</th>
-        <th>Posts</th>
-    </tr>
-</thead>
-    </tr>
-    {% for u in users %}
-    <tr>
-        <td>{{ u.username }}</td>
-        <td>{{ u.email }}</td>
-        <td>
-            {% if u.profile %}
-                &#10003; <a href="{% url 'profile_detail' u.profile.pk %}">View</a>
-            {% else %}
-                &#10007; <a href="{% url 'profile_create' u.id %}">Create</a>
-            {% endif %}
-        </td>
-        <td><a href="{% url 'user_posts' u.id %}">{{ u.posts.count }} post(s)</a></td>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Profile</th>
+                <th>Posts</th>
+            </tr>
+        </thead>
 
-    </tr>
-    {% empty %}
-    <tr><td>No users yet. Add some in the admin.</td></tr>
-    {% endfor %}
-</table>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+
+                <td>
+                    {% if u.profile %}
+                        <a href="{% url 'profile_detail' u.profile.pk %}"
+                           class="btn btn-sm btn-primary">View</a>
+                    {% else %}
+                        <a href="{% url 'profile_create' u.id %}"
+                           class="btn btn-sm btn-success">Create</a>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{% url 'user_posts' u.id %}">
+                        {{ u.posts.count }} post(s)
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4">No users yet. Add some in the admin.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
 </div>
-{% endblock %}
 
+{% endblock %}

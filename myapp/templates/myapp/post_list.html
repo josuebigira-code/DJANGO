@@ -1,14 +1,36 @@
+
 {% extends "myapp/base.html" %}
+
 {% block title %}Posts{% endblock %}
+
 {% block content %}
-<h2>All posts</h2>
-<p>To write a post, choose an author in the
-    <a href="{% url 'user_list' %}">user list</a>.</p>
+
+<h2 class="mb-3">All Posts</h2>
+
+<div class="alert alert-info">
+    To write a post, choose an author in the
+    <a href="{% url 'user_list' %}">user list</a>.
+</div>
+
 {% for post in posts %}
-    <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
-    <p>by {{ post.author.username }},
-        {{ post.created_at|date:"d M Y" }}</p>
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h4>
+            <a href="{% url 'post_detail' post.pk %}" class="text-decoration-none">
+                {{ post.title }}
+            </a>
+        </h4>
+
+        <p class="text-muted">
+            By {{ post.author.username }},
+            {{ post.created_at|date:"d M Y" }}
+        </p>
+    </div>
+</div>
+
 {% empty %}
-    <p>No posts yet.</p>
+<div class="alert alert-warning">No posts yet.</div>
 {% endfor %}
+
 {% endblock %}

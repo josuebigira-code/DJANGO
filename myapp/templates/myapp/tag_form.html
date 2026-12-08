@@ -1,9 +1,28 @@
+
 {% extends "myapp/base.html" %}
 
+{% block title %}Tag Form{% endblock %}
+
 {% block content %}
-<form method="post">
-    {%csrf_token %}
-    {{form.as_p }}
-    <button type="submit">save</button>
-</form>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        Add or Update Tag
+    </div>
+
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-success">Save</button>
+
+            <a href="{% url 'tag_list' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+
 {% endblock %}
